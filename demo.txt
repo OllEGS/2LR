@@ -1,0 +1,211 @@
+
+=== burst | central | δ=1 мин ===
+[000 мин] C1 → DSP | REQUEST | O1, адрес D, 2 кг, срок t=15
+[000 мин] DSP → W | CHECK_READY | O1
+[000 мин] W → DSP | READY | O1
+[000 мин] C2 → DSP | REQUEST | O2, адрес H, 4 кг, срок t=12
+[000 мин] DSP → W | CHECK_READY | O2
+[000 мин] W → DSP | READY | O2
+[000 мин] C3 → DSP | REQUEST | O3, адрес B, 3 кг, срок t=17
+[000 мин] DSP → W | CHECK_READY | O3
+[000 мин] W → DSP | READY | O3
+[000 мин] C4 → DSP | REQUEST | O4, адрес J, 1 кг, срок t=16
+[000 мин] DSP → W | CHECK_READY | O4
+[000 мин] W → DSP | READY | O4
+[000 мин] C5 → DSP | REQUEST | O5, адрес D, 5 кг, срок t=28
+[000 мин] DSP → W | CHECK_READY | O5
+[000 мин] W → DSP | READY | O5
+[000 мин] C6 → DSP | REQUEST | O6, адрес H, 2 кг, срок t=24
+[000 мин] DSP → W | CHECK_READY | O6
+[000 мин] W → DSP | READY | O6
+[000 мин] C7 → DSP | REQUEST | O7, адрес B, 1 кг, срок t=30
+[000 мин] DSP → W | CHECK_READY | O7
+[000 мин] W → DSP | READY | O7
+[000 мин] C8 → DSP | REQUEST | O8, адрес D, 3 кг, срок t=38
+[000 мин] DSP → W | CHECK_READY | O8
+[000 мин] W → DSP | READY | O8
+[000 мин] DSP → K1 | ASSIGN | O1, v1, ETA=11
+[001 мин] K1 → DSP | ACCEPT | O1, v1
+[002 мин] K1 → W | PICKUP | O1, v1
+[002 мин] W → DSP | PICKED_UP | O1, v1
+[002 мин] K1: W → H → D (9 мин)
+[002 мин] DSP → K2 | ASSIGN | O2, v1, ETA=14
+[003 мин] K2 → DSP | ACCEPT | O2, v1
+[004 мин] K2: B → W (6 мин)
+[004 мин] DSP: O3 остаётся в очереди, подходящих заявок нет
+[004 мин] DSP → K3 | ASSIGN | O4, v1, ETA=16
+[005 мин] K3 → DSP | ACCEPT | O4, v1
+[006 мин] K3: H → W (4 мин)
+[010 мин] K2 → W | PICKUP | O2, v1
+[010 мин] W → DSP | PICKED_UP | O2, v1
+[010 мин] K2: W → H (4 мин)
+[010 мин] K3 → W | PICKUP | O4, v1
+[010 мин] W → DSP | PICKED_UP | O4, v1
+[010 мин] K3: W → J (6 мин)
+[011 мин] K1 → DSP | DELIVERED | O1, v1
+[011 мин] DSP → C1 | INFORM | O1, DELIVERED
+[011 мин] DSP → K1 | ASSIGN | O3, v1, ETA=28
+[012 мин] K1 → DSP | ACCEPT | O3, v1
+[013 мин] K1: D → H → W (9 мин)
+[014 мин] K2 → DSP | DELIVERED | O2, v1
+[014 мин] DSP → C2 | INFORM | O2, DELIVERED
+[014 мин] DSP → K2 | ASSIGN | O5, v1, ETA=29
+[015 мин] K2 → DSP | ACCEPT | O5, v1
+[016 мин] K3 → DSP | DELIVERED | O4, v1
+[016 мин] DSP → C4 | INFORM | O4, DELIVERED
+[016 мин] K2: H → W (4 мин)
+[016 мин] DSP → K3 | ASSIGN | O6, v1, ETA=28
+[017 мин] K3 → DSP | ACCEPT | O6, v1
+[018 мин] K3: J → W (6 мин)
+[020 мин] K2 → W | PICKUP | O5, v1
+[020 мин] W → DSP | PICKED_UP | O5, v1
+[020 мин] K2: W → H → D (9 мин)
+[022 мин] K1 → W | PICKUP | O3, v1
+[022 мин] W → DSP | PICKED_UP | O3, v1
+[022 мин] K1: W → B (6 мин)
+[024 мин] K3 → W | PICKUP | O6, v1
+[024 мин] W → DSP | PICKED_UP | O6, v1
+[024 мин] K3: W → H (4 мин)
+[028 мин] K1 → DSP | DELIVERED | O3, v1
+[028 мин] DSP → C3 | INFORM | O3, DELIVERED
+[028 мин] K3 → DSP | DELIVERED | O6, v1
+[028 мин] DSP → C6 | INFORM | O6, DELIVERED
+[028 мин] DSP → K3 | ASSIGN | O7, v1, ETA=40
+[029 мин] K2 → DSP | DELIVERED | O5, v1
+[029 мин] DSP → C5 | INFORM | O5, DELIVERED
+[029 мин] K3 → DSP | ACCEPT | O7, v1
+[030 мин] K3: H → W (4 мин)
+[030 мин] DSP → K1 | ASSIGN | O8, v1, ETA=47
+[031 мин] K1 → DSP | ACCEPT | O8, v1
+[032 мин] K1: B → W (6 мин)
+[034 мин] K3 → W | PICKUP | O7, v1
+[034 мин] W → DSP | PICKED_UP | O7, v1
+[034 мин] K3: W → B (6 мин)
+[038 мин] K1 → W | PICKUP | O8, v1
+[038 мин] W → DSP | PICKED_UP | O8, v1
+[038 мин] K1: W → H → D (9 мин)
+[040 мин] K3 → DSP | DELIVERED | O7, v1
+[040 мин] DSP → C7 | INFORM | O7, DELIVERED
+[047 мин] K1 → DSP | DELIVERED | O8, v1
+[047 мин] DSP → C8 | INFORM | O8, DELIVERED
+
+=== burst | contract-net | δ=1 мин ===
+[000 мин] C1 → DSP | REQUEST | O1, адрес D, 2 кг, срок t=15
+[000 мин] DSP → W | CHECK_READY | O1
+[000 мин] W → DSP | READY | O1
+[000 мин] C2 → DSP | REQUEST | O2, адрес H, 4 кг, срок t=12
+[000 мин] DSP → W | CHECK_READY | O2
+[000 мин] W → DSP | READY | O2
+[000 мин] C3 → DSP | REQUEST | O3, адрес B, 3 кг, срок t=17
+[000 мин] DSP → W | CHECK_READY | O3
+[000 мин] W → DSP | READY | O3
+[000 мин] C4 → DSP | REQUEST | O4, адрес J, 1 кг, срок t=16
+[000 мин] DSP → W | CHECK_READY | O4
+[000 мин] W → DSP | READY | O4
+[000 мин] C5 → DSP | REQUEST | O5, адрес D, 5 кг, срок t=28
+[000 мин] DSP → W | CHECK_READY | O5
+[000 мин] W → DSP | READY | O5
+[000 мин] C6 → DSP | REQUEST | O6, адрес H, 2 кг, срок t=24
+[000 мин] DSP → W | CHECK_READY | O6
+[000 мин] W → DSP | READY | O6
+[000 мин] C7 → DSP | REQUEST | O7, адрес B, 1 кг, срок t=30
+[000 мин] DSP → W | CHECK_READY | O7
+[000 мин] W → DSP | READY | O7
+[000 мин] C8 → DSP | REQUEST | O8, адрес D, 3 кг, срок t=38
+[000 мин] DSP → W | CHECK_READY | O8
+[000 мин] W → DSP | READY | O8
+[000 мин] DSP → K1 | CFP | O1, W → D, 2 кг, срок t=15
+[000 мин] DSP → K2 | CFP | O1, W → D, 2 кг, срок t=15
+[000 мин] DSP → K3 | CFP | O1, W → D, 2 кг, срок t=15
+[001 мин] K1 → DSP | PROPOSE | O1, путь=9 мин
+[001 мин] K2 → DSP | PROPOSE | O1, путь=15 мин
+[001 мин] K3 → DSP | PROPOSE | O1, путь=13 мин
+[002 мин] DSP → K2 | REJECT_PROPOSAL | O1
+[002 мин] DSP → K3 | REJECT_PROPOSAL | O1
+[002 мин] DSP → K1 | ACCEPT_PROPOSAL | O1, v1, ETA=13
+[003 мин] K1 → DSP | ACCEPT | O1, v1
+[004 мин] K1 → W | PICKUP | O1, v1
+[004 мин] W → DSP | PICKED_UP | O1, v1
+[004 мин] K1: W → H → D (9 мин)
+[004 мин] DSP → K2 | CFP | O2, W → H, 4 кг, срок t=12
+[004 мин] DSP → K3 | CFP | O2, W → H, 4 кг, срок t=12
+[005 мин] K2 → DSP | PROPOSE | O2, путь=10 мин
+[005 мин] K3 → DSP | REFUSE | O2, превышена грузоподъёмность
+[006 мин] DSP → K2 | ACCEPT_PROPOSAL | O2, v1, ETA=18
+[007 мин] K2 → DSP | ACCEPT | O2, v1
+[008 мин] K2: B → W (6 мин)
+[008 мин] DSP → K3 | CFP | O3, W → B, 3 кг, срок t=17
+[009 мин] K3 → DSP | REFUSE | O3, превышена грузоподъёмность
+[010 мин] DSP: O3 остаётся в очереди, подходящих заявок нет
+[010 мин] DSP → K3 | CFP | O4, W → J, 1 кг, срок t=16
+[011 мин] K3 → DSP | PROPOSE | O4, путь=10 мин
+[012 мин] DSP → K3 | ACCEPT_PROPOSAL | O4, v1, ETA=24
+[013 мин] K1 → DSP | DELIVERED | O1, v1
+[013 мин] DSP → C1 | INFORM | O1, DELIVERED
+[013 мин] K3 → DSP | ACCEPT | O4, v1
+[014 мин] K2 → W | PICKUP | O2, v1
+[014 мин] W → DSP | PICKED_UP | O2, v1
+[014 мин] K2: W → H (4 мин)
+[014 мин] K3: H → W (4 мин)
+[014 мин] DSP → K1 | CFP | O3, W → B, 3 кг, срок t=17
+[015 мин] K1 → DSP | PROPOSE | O3, путь=15 мин
+[016 мин] DSP → K1 | ACCEPT_PROPOSAL | O3, v1, ETA=33
+[017 мин] K1 → DSP | ACCEPT | O3, v1
+[018 мин] K2 → DSP | DELIVERED | O2, v1
+[018 мин] DSP → C2 | INFORM | O2, DELIVERED
+[018 мин] K3 → W | PICKUP | O4, v1
+[018 мин] W → DSP | PICKED_UP | O4, v1
+[018 мин] K3: W → J (6 мин)
+[018 мин] K1: D → H → W (9 мин)
+[018 мин] DSP → K2 | CFP | O5, W → D, 5 кг, срок t=28
+[019 мин] K2 → DSP | PROPOSE | O5, путь=13 мин
+[020 мин] DSP → K2 | ACCEPT_PROPOSAL | O5, v1, ETA=35
+[021 мин] K2 → DSP | ACCEPT | O5, v1
+[022 мин] K2: H → W (4 мин)
+[024 мин] K3 → DSP | DELIVERED | O4, v1
+[024 мин] DSP → C4 | INFORM | O4, DELIVERED
+[024 мин] DSP → K3 | CFP | O6, W → H, 2 кг, срок t=24
+[025 мин] K3 → DSP | PROPOSE | O6, путь=10 мин
+[026 мин] K2 → W | PICKUP | O5, v1
+[026 мин] W → DSP | PICKED_UP | O5, v1
+[026 мин] K2: W → H → D (9 мин)
+[026 мин] DSP → K3 | ACCEPT_PROPOSAL | O6, v1, ETA=38
+[027 мин] K1 → W | PICKUP | O3, v1
+[027 мин] W → DSP | PICKED_UP | O3, v1
+[027 мин] K1: W → B (6 мин)
+[027 мин] K3 → DSP | ACCEPT | O6, v1
+[028 мин] K3: J → W (6 мин)
+[033 мин] K1 → DSP | DELIVERED | O3, v1
+[033 мин] DSP → C3 | INFORM | O3, DELIVERED
+[033 мин] DSP → K1 | CFP | O7, W → B, 1 кг, срок t=30
+[034 мин] K3 → W | PICKUP | O6, v1
+[034 мин] W → DSP | PICKED_UP | O6, v1
+[034 мин] K3: W → H (4 мин)
+[034 мин] K1 → DSP | PROPOSE | O7, путь=12 мин
+[035 мин] K2 → DSP | DELIVERED | O5, v1
+[035 мин] DSP → C5 | INFORM | O5, DELIVERED
+[035 мин] DSP → K1 | ACCEPT_PROPOSAL | O7, v1, ETA=49
+[036 мин] K1 → DSP | ACCEPT | O7, v1
+[037 мин] K1: B → W (6 мин)
+[037 мин] DSP → K2 | CFP | O8, W → D, 3 кг, срок t=38
+[038 мин] K3 → DSP | DELIVERED | O6, v1
+[038 мин] DSP → C6 | INFORM | O6, DELIVERED
+[038 мин] K2 → DSP | PROPOSE | O8, путь=18 мин
+[039 мин] DSP → K2 | ACCEPT_PROPOSAL | O8, v1, ETA=59
+[040 мин] K2 → DSP | ACCEPT | O8, v1
+[041 мин] K2: D → H → W (9 мин)
+[043 мин] K1 → W | PICKUP | O7, v1
+[043 мин] W → DSP | PICKED_UP | O7, v1
+[043 мин] K1: W → B (6 мин)
+[049 мин] K1 → DSP | DELIVERED | O7, v1
+[049 мин] DSP → C7 | INFORM | O7, DELIVERED
+[050 мин] K2 → W | PICKUP | O8, v1
+[050 мин] W → DSP | PICKED_UP | O8, v1
+[050 мин] K2: W → H → D (9 мин)
+[059 мин] K2 → DSP | DELIVERED | O8, v1
+[059 мин] DSP → C8 | INFORM | O8, DELIVERED
+
+Сценарий       Режим          δ   Дост./вход  В срок  Tпосл  Tср   Ожид.  Прот.  Сообщ.  Коорд.
+burst          central        1   8/8          2     47.0   26.6   15.1    2.0      72      16
+burst          contract-net   1   8/8          1     59.0   33.6   21.5    4.0      98      42
+δ — задержка сообщения координации, Tпосл — до последней доставки, Tср — среднее время доставки, Ожид. — от поступления до назначения, Прот. — успешный раунд. Время в модельных минутах.
